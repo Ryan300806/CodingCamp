@@ -1,0 +1,83 @@
+
+> productivity-dashboard@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/CodingCamp/project[39m
+
+(node:28588) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m js/storage.test.js[2m > [22mSTORAGE_KEYS[2m > [22mhas the correct keys
+ [32m✓[39m js/storage.test.js[2m > [22mTIMER_DURATION[2m > [22mequals 1500 seconds (25 minutes)
+ [31m×[39m js/storage.test.js[2m > [22misStorageAvailable[2m > [22mreturns true when localStorage is available (jsdom)
+[31m   → expected false to be true // Object.is equality[39m
+ [32m✓[39m js/storage.test.js[2m > [22misStorageAvailable[2m > [22mreturns false when localStorage throws on setItem
+ [31m×[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns defaultValue when key does not exist
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [31m×[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns defaultValue when stored JSON is corrupt
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [31m×[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns parsed value when key exists with valid JSON
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [31m×[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22msaves a value that can be retrieved with loadFromStorage
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [31m×[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22msaves an array correctly
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [31m×[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22mcalls showStorageWarning when localStorage.setItem throws
+[31m   → Cannot read properties of undefined (reading 'clear')[39m
+ [32m✓[39m js/storage.test.js[2m > [22mshowStorageWarning[2m > [22mremoves the "hidden" class from #storage-warning
+ [32m✓[39m js/storage.test.js[2m > [22mshowStorageWarning[2m > [22mdoes not throw when #storage-warning element is absent
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22misStorageAvailable[2m > [22mreturns true when localStorage is available (jsdom)
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m js/storage.test.js:[2m36:34[22m[39m
+    [90m 34| [39m[34mdescribe[39m([32m'isStorageAvailable'[39m[33m,[39m () [33m=>[39m {
+    [90m 35| [39m  [34mtest[39m([32m'returns true when localStorage is available (jsdom)'[39m[33m,[39m () [33m=>[39m {
+    [90m 36| [39m    [34mexpect[39m([34misStorageAvailable[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                 [31m^[39m
+    [90m 37| [39m  })[33m;[39m
+    [90m 38| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns defaultValue when key does not exist
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns defaultValue when stored JSON is corrupt
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22mloadFromStorage[2m > [22mreturns parsed value when key exists with valid JSON
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'clear')[39m
+[36m [2m❯[22m js/storage.test.js:[2m52:18[22m[39m
+    [90m 50| [39m[34mdescribe[39m([32m'loadFromStorage'[39m[33m,[39m () [33m=>[39m {
+    [90m 51| [39m  [34mbeforeEach[39m(() [33m=>[39m {
+    [90m 52| [39m    localStorage[33m.[39m[34mclear[39m()[33m;[39m
+    [90m   | [39m                 [31m^[39m
+    [90m 53| [39m  })[33m;[39m
+    [90m 54| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22msaves a value that can be retrieved with loadFromStorage
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22msaves an array correctly
+[31m[1m[7m FAIL [27m[22m[39m js/storage.test.js[2m > [22msaveToStorage[2m > [22mcalls showStorageWarning when localStorage.setItem throws
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'clear')[39m
+[36m [2m❯[22m js/storage.test.js:[2m73:18[22m[39m
+    [90m 71| [39m[34mdescribe[39m([32m'saveToStorage'[39m[33m,[39m () [33m=>[39m {
+    [90m 72| [39m  [34mbeforeEach[39m(() [33m=>[39m {
+    [90m 73| [39m    localStorage[33m.[39m[34mclear[39m()[33m;[39m
+    [90m   | [39m                 [31m^[39m
+    [90m 74| [39m  })[33m;[39m
+    [90m 75| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 09:05:36
+[2m   Duration [22m 1.56s[2m (transform 31ms, setup 0ms, collect 42ms, tests 22ms, environment 958ms, prepare 179ms)[22m
+
