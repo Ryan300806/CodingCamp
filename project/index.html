@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Productivity Dashboard — Greeting, Focus Timer, To-Do List, Quick Links" />
+  <title>Productivity Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Storage unavailability warning banner (shown only if localStorage is unavailable) -->
+  <div class="storage-warning hidden" id="storage-warning" role="alert" aria-live="polite">
+    ⚠️ Browser Anda tidak mendukung Local Storage. Data tidak akan tersimpan secara permanen.
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">📋 Productivity Dashboard</h1>
+      <button
+        class="theme-toggle-btn"
+        id="theme-toggle-btn"
+        aria-label="Toggle dark/light theme"
+        title="Toggle theme"
+      >
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="dashboard-container">
+    <div class="dashboard-grid">
+
+      <!-- ── GREETING WIDGET (full width) ── -->
+      <div class="card greeting-card" id="greeting-card">
+        <div class="card-body greeting-body">
+          <div class="clock" id="clock" aria-live="polite" aria-atomic="true">00:00:00</div>
+          <div class="date" id="date">Tuesday, January 27, 2026</div>
+          <div class="greeting-message" id="greeting-message">
+            <span class="greeting-icon" id="greeting-icon">☀️</span>
+            <span class="greeting-text" id="greeting-text">Good Morning!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FOCUS TIMER WIDGET ── -->
+      <div class="card timer-card" id="timer-card">
+        <div class="card-header">
+          <h2 class="card-title">⏱ Focus Timer</h2>
+        </div>
+        <div class="card-body timer-body">
+          <div class="timer-display" id="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timer-start-btn" aria-label="Start focus timer">
+              Start
+            </button>
+            <button class="btn btn-secondary" id="timer-stop-btn" aria-label="Stop focus timer" disabled>
+              Stop
+            </button>
+            <button class="btn btn-danger" id="timer-reset-btn" aria-label="Reset focus timer to 25:00">
+              Reset
+            </button>
+          </div>
+          <div class="timer-notification hidden" id="timer-notification" role="alert" aria-live="assertive">
+            🎉 Sesi fokus selesai! Istirahat sebentar.
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TO-DO LIST WIDGET ── -->
+      <div class="card todo-card" id="todo-card">
+        <div class="card-header">
+          <h2 class="card-title">✅ To-Do List</h2>
+        </div>
+        <div class="card-body todo-body">
+          <!-- Input area -->
+          <div class="todo-input-area">
+            <label for="todo-input" class="sr-only">Tambah tugas baru</label>
+            <input
+              type="text"
+              id="todo-input"
+              class="text-input"
+              placeholder="Add a new task..."
+              aria-label="Add a new task"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary" id="todo-add-btn" aria-label="Add task">
+              Add
+            </button>
+          </div>
+          <!-- Warning message for duplicate or empty input -->
+          <div class="input-warning hidden" id="todo-warning" role="alert" aria-live="polite"></div>
+          <!-- Task list -->
+          <ul class="task-list" id="task-list" aria-label="Task list">
+            <!-- Tasks rendered dynamically by script.js -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── QUICK LINKS WIDGET (full width) ── -->
+      <div class="card quick-links-card" id="quick-links-card">
+        <div class="card-header">
+          <h2 class="card-title">🔗 Quick Links</h2>
+        </div>
+        <div class="card-body quick-links-body">
+          <!-- Input area -->
+          <div class="quick-links-input-area">
+            <label for="link-name-input" class="sr-only">Nama tautan</label>
+            <input
+              type="text"
+              id="link-name-input"
+              class="text-input"
+              placeholder="Link name"
+              aria-label="Link name"
+              autocomplete="off"
+            />
+            <label for="link-url-input" class="sr-only">URL tautan</label>
+            <input
+              type="text"
+              id="link-url-input"
+              class="text-input"
+              placeholder="https://example.com"
+              aria-label="Link URL"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary" id="link-add-btn" aria-label="Add quick link">
+              Add Link
+            </button>
+          </div>
+          <!-- Warning message -->
+          <div class="input-warning hidden" id="link-warning" role="alert" aria-live="polite"></div>
+          <!-- Links list -->
+          <div class="links-list" id="links-list" aria-label="Quick links list">
+            <!-- Links rendered dynamically by script.js -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.dashboard-grid -->
+  </main>
+
+  <!-- ===================== USERNAME MODAL ===================== -->
+  <div class="modal-overlay hidden" id="username-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 class="modal-title" id="modal-title">👋 Welcome!</h2>
+      <p class="modal-description">Siapa namamu? Kami akan menyapamu setiap hari.</p>
+      <label for="username-input" class="sr-only">Masukkan nama Anda</label>
+      <input
+        type="text"
+        id="username-input"
+        class="text-input"
+        placeholder="Nama kamu..."
+        aria-label="Enter your name"
+        autocomplete="given-name"
+      />
+      <div class="input-warning hidden" id="username-warning" role="alert" aria-live="polite">
+        Nama tidak boleh kosong.
+      </div>
+      <button class="btn btn-primary modal-submit-btn" id="username-submit-btn" aria-label="Save username">
+        Simpan
+      </button>
+    </div>
+  </div>
+
+  <script src="js/script.js" type="module"></script>
+</body>
+</html>

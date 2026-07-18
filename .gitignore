@@ -1,0 +1,14 @@
+# Node modules
+project/node_modules/
+
+# Test outputs and temporary files
+test-results2.txt
+project/test-output.txt
+project/test-results.txt
+
+# IDE/editor files
+.vscode/
+*.log
+
+# Keep .kiro and source files
+!.kiro/
